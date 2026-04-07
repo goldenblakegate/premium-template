@@ -3,6 +3,8 @@
 <head>
   <title>Elite Barber - Accra</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<button onclick="netlifyIdentity.open()">Login / Signup</button>
+<button onclick="netlifyIdentity.logout()">Logout</button>
   <style>
     body {
       margin: 0;
@@ -123,6 +125,20 @@ fetch('data.json')
     });
   })
   .catch(err => console.error("Failed to load client data:", err));
+</script>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+  const identity = netlifyIdentity;
+  identity.init();
+
+  identity.on('login', user => {
+    console.log('User logged in:', user);
+    window.location.href = "dashboard.html"; // redirect after login
+  });
+
+  identity.on('logout', () => {
+    console.log('User logged out');
+  });
 </script>
 </body>
 </html>

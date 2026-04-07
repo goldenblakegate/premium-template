@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+  <h1>Welcome to your Dashboard</h1>
+  <p>This page is only accessible after login.</p>
+
+  <button onclick="netlifyIdentity.logout()">Logout</button>
+
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    const identity = netlifyIdentity;
+    identity.init();
+
+    identity.on('logout', () => {
+      window.location.href = "index.html"; // redirect after logout
+    });
+
+    // Prevent access if not logged in
+    if(!identity.currentUser()){
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
