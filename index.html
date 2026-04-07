@@ -87,7 +87,43 @@
 <footer>
   © 2026 Elite Barber - Accra
 </footer>
+<h1 id="business-name">Business Name Here</h1>
+<p id="about">About the business...</p>
+<a id="whatsapp-link" target="_blank">Chat on WhatsApp</a>
 
+<h2>Our Services</h2>
+<ul class="services"></ul>
+
+<h2>Gallery</h2>
+<div class="gallery"></div>
+<script id="dynamic">
+fetch('data.json')
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('business-name').textContent = data.business;
+    document.getElementById('about').textContent = data.about;
+    document.getElementById('whatsapp-link').href = `https://wa.me/${data.whatsapp}`;
+    document.getElementById('whatsapp-link').textContent = "Chat on WhatsApp";
+
+    const gallery = document.querySelector('.gallery');
+    gallery.innerHTML = "";
+    data.gallery.forEach(src => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = data.business + " gallery image";
+      gallery.appendChild(img);
+    });
+
+    const services = document.querySelector('.services');
+    services.innerHTML = "";
+    data.services.forEach(s => {
+      const li = document.createElement('li');
+      li.textContent = s;
+      services.appendChild(li);
+    });
+  })
+  .catch(err => console.error("Failed to load client data:", err));
+</script>
 </body>
 </html>
 

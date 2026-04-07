@@ -1,0 +1,17 @@
+{
+  "business": "Elite Barber",
+  "whatsapp": "233539583254",
+  "city": "Accra",
+  "about": "We offer premium haircuts, shaves, and styling for all ages.",
+  "services": [
+    "Haircut",
+    "Shaving",
+    "Styling",
+    "Beard Grooming"
+  ],
+  "gallery": [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg"
+  ]
+}
